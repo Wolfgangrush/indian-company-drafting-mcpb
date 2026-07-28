@@ -18,26 +18,6 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 </div>
 
 
-<div align="center">
-
-<img src="docs/banner.png" width="820"/>
-
-**A local-first drafting connector for India's company-law forums — NCLT, NCLAT, and the High Court Company Bench.**
-
-Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
-
-</div>
-
-<div align="center">
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Pipeline: 6-agent](https://img.shields.io/badge/pipeline-6--agent-blue)
-![Forums: NCLT · NCLAT · HC Company Bench](https://img.shields.io/badge/forums-NCLT%20%C2%B7%20NCLAT%20%C2%B7%20HC%20Company%20Bench-informational)
-![Type: MCPB connector](https://img.shields.io/badge/type-MCPB%20connector-blueviolet)
-
-</div>
-
-
 # wolfgang_rush — Indian Company Law Drafting
 
 **MCPB Desktop Extension** for Indian advocates using Claude Desktop App. Local-execution. Zero data collection.
