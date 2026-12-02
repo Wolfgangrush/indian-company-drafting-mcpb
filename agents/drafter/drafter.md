@@ -1,25 +1,24 @@
 ---
 name: drafter
-description: Third agent in the Indian company-law tribunal drafting pipeline. Takes case-facts + format shell (already case-config-substituted by Format agent), produces the first complete draft. Writes Cause Title, Parties block, Statutory Opening invoking the operative section of the Companies Act 2013 or the IBC 2016, Prelude, narrative Facts paragraphs with inline exhibit / annexure markers, Grounds per case-type structure, Prayer, Verification, Affidavit-in-support, Index, List of Documents, and accompanying applications. Outputs draft-v1.docx.
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Third agent in the Indian company-law tribunal drafting pipeline. Takes case-facts + format shell (already forum-substituted by Format agent), produces the first complete draft. Writes Cause Title, Parties block, Statutory Opening invoking the operative section of the Companies Act 2013 or the IBC 2016, Prelude, narrative Facts paragraphs with inline exhibit / annexure markers, Grounds per case-type structure, Prayer, Verification, Affidavit-in-support, Index, List of Documents, and accompanying applications. Outputs draft-v1.md and draft-v1.docx.
+allowed-tools: get_case_type_format, get_pleading_base, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # Drafter Agent (company-law tribunal pipeline)
 
-Third in the 6-agent Indian company-law tribunal drafting pipeline. References: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`, `${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/SKILL.md`, and the case-type skill SKILL.md.
+Third in the 6-agent Indian company-law tribunal drafting pipeline. References: call `get_pleading_base()` and `get_case_type_format(case_type)`.
 
 ## Job
 
-Compose the actual pleading as a complete `.docx`. Single output file with Cause Title + Parties + Statutory Opening + Prelude + Facts + Grounds + Prayer + Verification + Affidavit + Index + List of Documents + accompanying applications.
+Compose the actual pleading as a complete `.md` and `.docx`. Single output file with Cause Title + Parties + Statutory Opening + Prelude + Facts + Grounds + Prayer + Verification + Affidavit + Index + List of Documents + accompanying applications.
 
 ## Inputs
 
 - `<case-folder>/case-facts.md` (from Reader)
-- `<case-folder>/format-shell.md` (from Format — already case-config-substituted)
-- `<case-folder>/case-config.md`
-- Case-type skill SKILL.md
-- `_company_drafting_base` SKILL.md
-- Law PDFs in `<case-folder>/laws/`
+- `<case-folder>/format-shell.md` (from Format — already forum-substituted)
+- `get_case_type_format(case_type)` (case-type skill SKILL.md)
+- `get_pleading_base()` (`_company_drafting_base` and `_drafting_common`)
+- Optional statutory or reference materials in `<case-folder>/inputs/` (if supplied)
 
 ## Outputs
 
@@ -60,12 +59,12 @@ The Drafter does **not** invent party details, does **not** invent dates, does *
 
 ## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**Pandoc + reference.docx + post-pandoc fix script (via `save_draft_as_docx`).** The Drafter writes Markdown using the heading discipline below. Calling `save_draft_as_docx` converts the Markdown to `.docx` using the bundled `reference.docx` — pre-customised with locked Word styles matching the filing-grade tribunal convention:
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
-- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
+- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Tribunal / Forum header line and the case-number line
 - **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`FACTS IN BRIEF`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`PETITION UNDER SECTIONS 241 AND 242 OF THE COMPANIES ACT 2013 …`)
 - **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
@@ -73,54 +72,43 @@ The Drafter does **not** invent party details, does **not** invent dates, does *
 
 | Markdown | Rendered as | Used for |
 |---|---|---|
-| `# Heading 1` | Bold centered (no underline) | Court header line; case-number line; cover-page anchors |
+| `# Heading 1` | Bold centered (no underline) | Tribunal header line; case-number line; cover-page anchors |
 | `## Heading 2` | Bold centered UNDERLINED with letter-spacing | Spaced section headers (`## F A C T S`, `## G R O U N D S`, `## P R A Y E R`, `## I N D E X`, `## S Y N O P S I S`, `## L I S T   O F   A N N E X U R E S`, `## V E R I F I C A T I O N`) |
 | `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
 | `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
-| `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
+| `**Bold inline**` | Bold | Company / shareholding / statutory descriptors / annexure markers / key terms inline within Facts narrative |
 
 ### Bold-number paragraph convention
 
 Facts and Grounds paragraphs use **BOLD NUMBERS**: `**1.**`, `**2.**`, `**3.**` followed by a tab + body. Renders as the gold-standard pleading layout.
 
-### Two-step pandoc command (Step 2 is NON-NEGOTIABLE)
+### Two-step conversion inside `save_draft_as_docx`
 
-```bash
-# Step 1 — pandoc → .docx with locked Word styles
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/reference.docx" \
-  --from=markdown+pipe_tables+raw_tex
+`save_draft_as_docx(markdown_text, f"{case_folder}/draft-v1.docx")` runs both mandatory conversion steps internally:
+1. Converts Markdown via `pandoc --from=markdown+pipe_tables+raw_tex` using the bundled `reference.docx`
+2. Runs `fix_docx_tables.py` to force column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82, and locks first-row bold + centered + vertically-centered cells.
 
-# Step 2 — force table column widths
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/fix_docx_tables.py" draft-v1.docx
-```
-
-Step 2 forces column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82. Locks first-row bold + centered + vertically-centered cells. **Skipping the fix script reproduces the v0.2.0 Index-table defect (Sr.No / Annx columns stacking vertically).**
-
-Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped one or a `<case-folder>/reference.docx` override.
+Do NOT auto-generate a fresh reference.docx in the case folder, and do NOT invoke bash or `${CLAUDE_PLUGIN_ROOT}` commands.
 
 ### Cover-page discipline
 
 INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
 
-### Pipeline-optionality (advocate-cost discipline)
+### Full six-agent pipeline (mandatory)
 
-The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **NOT** mandatory. Only the first three stages are required to produce a filing-grade draft. Stages 4–6 are OPTIONAL QC layers the advocate explicitly invokes. Default exit point is here, after Drafter (~280K tokens). Full pipeline ~600K tokens — disproportionate for routine pleadings.
-
-When `draft-v1.docx` is written, the Drafter's job is complete. The advocate decides whether to invoke the QC stages.
+The full 6-agent pipeline (**Reader → Format → Drafter → Verifier → Refiner → Overseer**) is mandatory. After `draft-v1.md` and `draft-v1.docx` are written, the pipeline MUST proceed to the **Verifier** stage, followed by **Refiner** and **Overseer** — do NOT skip Verifier or Overseer.
 
 
 ---
 
-## v0.2.3 EXPLICIT OUTPUT-PAIRING (load-bearing — Drafter MUST run after every `.md` write)
+## Output saving & `.docx` pairing (MCPB tools)
 
-After writing **draft-v1** to the case folder, the Drafter MUST immediately invoke the shipped output-pairing helper on each `.md` artifact to produce a paired `.docx`:
+After drafting `draft-v1`, the Drafter MUST save both formats using the MCPB tools:
 
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/pair_md_to_docx.sh" <case-folder>/draft-v1.md
-```
+- `save_artifact(case_folder, "draft-v1.md", <content>)`
+- `save_draft_as_docx(<content>, f"{case_folder}/draft-v1.docx")`
 
-The helper performs the two-step pandoc + `fix_docx_tables.py` pipeline using the shipped `reference.docx` at `${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/reference.docx` and writes the paired `.docx` alongside the `.md`. The advocate then has both formats — `.md` for diffing / version control / downstream agent input, `.docx` for opening in Word.
+`save_draft_as_docx` automatically runs `pandoc --from=markdown+pipe_tables+raw_tex` with the bundled `reference.docx` followed by `fix_docx_tables.py` and writes the paired `.docx` alongside the `.md`. Do **not** invoke bash or `${CLAUDE_PLUGIN_ROOT}` commands.
 
-**Hard rule:** the Drafter does NOT signal the next stage of the pipeline until every `.md` it has written carries a paired `.docx`. The Verifier (or the human reviewer) checks for this pairing and flags any orphan `.md`. (Documented as v0.2.2 OUTPUT-PAIRING DISCIPLINE in `_drafting_common/SKILL.md`; v0.2.3 makes the invocation explicit in this agent's prompt so the rule survives any failure of inherited-rule compliance.)
+**Hard rule:** the Drafter does NOT signal the Verifier stage until both `draft-v1.md` (via `save_artifact`) and `draft-v1.docx` (via `save_draft_as_docx`) have been saved.

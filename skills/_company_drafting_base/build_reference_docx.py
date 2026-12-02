@@ -29,7 +29,6 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -205,14 +204,14 @@ def main():
     run.font.size = Pt(12)
 
     # Demo content for visual check + style anchor — pandoc replaces with draft
-    doc.add_paragraph("IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].",
+    doc.add_paragraph("BEFORE THE NATIONAL COMPANY LAW TRIBUNAL, [BENCH NAME].",
                       style="Heading 1")
-    doc.add_paragraph("WRIT PETITION NO. _______ OF 2026", style="Heading 1")
-    p = doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
+    doc.add_paragraph("COMPANY PETITION NO. _______ OF 2026", style="Heading 1")
+    doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
     doc.add_paragraph("F A C T S", style="Heading 2")
     doc.add_paragraph("Body inside F A C T S section.")
     doc.add_paragraph("ACTS & RULES", style="Heading 3")
-    doc.add_paragraph("Indian Evidence Act 1872 / Civil Procedure Code 1908")
+    doc.add_paragraph("Companies Act 2013 / Bharatiya Sakshya Adhiniyam 2023")
     doc.add_paragraph("MOST RESPECTFULLY SHEWETH:", style="Heading 4")
     doc.add_paragraph("Body following Heading 4.")
 

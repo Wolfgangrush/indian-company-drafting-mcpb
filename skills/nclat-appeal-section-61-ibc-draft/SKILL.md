@@ -1,6 +1,6 @@
 ---
 name: nclat-appeal-section-61-ibc-draft
-description: Draft a Memorandum of Appeal before the National Company Law Appellate Tribunal under Section 61 of the Insolvency and Bankruptcy Code 2016 read with the NCLAT Rules 2016, from an order of the National Company Law Tribunal made under the IBC (admission / rejection of Section 7 / 9 / 10 application, approval of resolution plan under Section 31, liquidation order under Section 33, IRP / RP / liquidator-related disputes, voidable-transaction orders under Sections 43-51, avoidance-transaction orders, personal-guarantor IRP orders under Section 100, distribution of liquidation proceeds, or any other NCLT order under the IBC). Encodes the Section 61(2) limitation regime (30 days from the date of the NCLT order, extendable on sufficient cause to a further 15 days; 45 days hard stop), the Section 61(3) grounds for admission-order appeals, the Section 61(4) grounds for resolution-plan-approval appeals, the Section 62 further-appeal-to-Supreme-Court framework, Section 64 expeditious-disposal endeavour (30 days, extendable to 90 days), and the Innoventive Industries (2018) admission framework as the lens for appellate review. Auto-fires on "draft Section 61 appeal", "draft NCLAT appeal IBC", "draft NCLAT IBC appeal", "draft appeal from NCLT IBC order", and similar trigger phrases.
+description: Draft a Memorandum of Appeal before the National Company Law Appellate Tribunal under Section 61 of the Insolvency and Bankruptcy Code 2016 read with the NCLAT Rules 2016, from an order of the National Company Law Tribunal made under the IBC (admission / rejection of Section 7 / 9 / 10 application, approval of resolution plan under Section 31, liquidation order under Section 33, IRP / RP / liquidator-related disputes, voidable-transaction orders under Sections 43-51, avoidance-transaction orders, personal-guarantor IRP orders under Section 100, distribution of liquidation proceeds, or any other NCLT order under the IBC). Encodes the Section 61(2) limitation regime (30 days from the date of the NCLT order, extendable on sufficient cause to a further 15 days; 45 days hard stop), Section 61(1) general appeals (including admission/rejection orders), Section 61(3) grounds for resolution-plan-approval appeals under Section 31, Section 61(4) grounds (material irregularity or fraud) for liquidation-order appeals under Section 33, the Section 62 further-appeal-to-Supreme-Court framework, Section 64 expeditious-disposal endeavour (30 days, extendable to 90 days), and the Innoventive Industries (2018) admission framework as the lens for appellate review. Auto-fires on "draft Section 61 appeal", "draft NCLAT appeal IBC", "draft NCLAT IBC appeal", "draft appeal from NCLT IBC order", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -27,18 +27,18 @@ ground_clauses:
   - "Section 61(2) limitation satisfied — the impugned NCLT order was passed on ____; the present Appeal is filed within 30 days from the date of the order, satisfying the limitation prescribed under Section 61(2) of the Code. [Where filed beyond 30 days but within the extended 15 days on sufficient cause: a separate I.A. for condonation of delay is filed along with this Appeal, pleading the sufficient cause that prevented filing within the original 30 days. Beyond 45 days total, the Appeal is barred per consistent NCLAT and Supreme Court authority.]"
   - "Section 61(1) standing — the Appellant is a person aggrieved by the impugned order within the meaning of Section 61(1), in that [pleading of aggrievement]."
   - "Grounds of appeal (case-type-specific) —"
-  - "  [For Section 61(3) appeals — admission-order appeals from Section 7 / 9 / 10 admission orders]"
+  - "  [For Section 61(1) appeals — admission / rejection order appeals from Section 7 / 9 / 10 orders]"
   - "  - The NCLT erred in admitting the application as the alleged default has not occurred / the alleged default amount is below the threshold under Section 4 of the Code / the debt is not due and payable / the alleged default falls within the Section 10A suspension window (25 March 2020 — 24 March 2021)."
   - "  - The NCLT erred in admitting the application as the application is not complete / the form / format requirements under the IBBI (AAA) Rules 2016 are not satisfied / the proposed IRP is disqualified."
   - "  - [Section 9-specific] The NCLT erred in admitting the application as a pre-existing dispute existed within the meaning of Mobilox Innovations v. Kirusa Software (2018) 1 SCC 353; the dispute is real, not spurious, supported by material, and was raised before receipt of the Section 8 demand notice."
   - "  - [Section 10-specific] The NCLT erred in admitting the application as the Applicant is ineligible under Section 11 / the Application is fraudulent / malicious within Section 65."
-  - "  - The admission was procured by material irregularity / fraud (Section 61(3)(i) read with Section 61(3)(ii))."
-  - "  [For Section 61(4) appeals — resolution-plan-approval appeals]"
-  - "  - The approved resolution plan is in contravention of Section 30(2) of the Code (does not conform to the priorities under Section 53 / does not provide for management of the corporate debtor after approval / does not contemplate adequate means for supervising the implementation of the plan / does not address the interests of all stakeholders)."
-  - "  - The approved resolution plan violates Section 29A — the Resolution Applicant is a disqualified person."
-  - "  - The CoC commercial wisdom was exercised without due application of mind / on extraneous considerations / in breach of the duty owed to operational and dissenting creditors."
-  - "  - Material irregularity in the conduct of CIRP — public-announcement defects / claim-verification defects / CoC-constitution defects / voting-share computation defects / Section 30(4) compliance defects."
-  - "  [For other Section 61 appeals — liquidation orders, Section 60(5) residual orders, Section 43-51 voidable-transaction orders, Section 100 personal-guarantor admission orders]"
+  - "  [For Section 61(3) appeals — resolution-plan-approval appeals under Section 31]"
+  - "  - The approved resolution plan is in contravention of the provisions of any law for the time being in force (Section 61(3)(i)), including Section 30(2) / Section 29A / Section 53."
+  - "  - There has been material irregularity in exercise of the powers by the resolution professional during the CIRP (Section 61(3)(ii)) — public-announcement defects / claim-verification defects / CoC-constitution defects / Section 30(4) compliance defects."
+  - "  - The debts owed to operational creditors have not been provided for in the manner specified by the Board (Section 61(3)(iii)); CIRP costs have not been provided for in priority (Section 61(3)(iv)); or the plan does not comply with other Board criteria (Section 61(3)(v))."
+  - "  [For Section 61(4) appeals — liquidation-order appeals under Section 33]"
+  - "  - Material irregularity or fraud committed in relation to the liquidation order passed under Section 33 (Section 61(4))."
+  - "  [For other Section 61(1) appeals — Section 60(5) residual orders, Section 43-51 voidable-transaction orders, Section 100 personal-guarantor admission orders]"
   - "  - [Case-specific grounds as applicable, addressing the operative provisions of the impugned order and the relevant case-law line.]"
   - "Innoventive admission framework — at admission stage the NCLT is required to examine only (a) default, (b) completeness, and (c) IRP eligibility per Innoventive Industries v. ICICI Bank (2018) 1 SCC 407. [Where the Appellant challenges admission:] the impugned order goes BEYOND the Innoventive framework / fails to apply the Innoventive framework correctly. [Where the Appellant defends admission against an opposing appeal:] the impugned order correctly applied the Innoventive framework and the appeal seeks impermissible merits re-adjudication."
 
@@ -56,8 +56,8 @@ mandatory_exhibits:
   - public_announcement_form_a_published_pursuant_to_section_13_1_where_admission_being_appealed
   - claim_filings_and_irp_or_rp_verification_records_where_relevant
   - committee_of_creditors_minutes_where_relevant
-  - resolution_plan_approved_by_coc_and_submitted_to_nclt_where_section_61_4_appeal
-  - rp_certificate_under_section_30_2_where_section_61_4_appeal
+  - resolution_plan_approved_by_coc_and_submitted_to_nclt_where_section_61_3_appeal
+  - rp_certificate_under_section_30_2_where_section_61_3_appeal
   - liquidator_or_resolution_professional_reports_where_relevant
   - vakalatnama_or_authorisation_in_favour_of_the_advocate_for_the_appellant
   - board_resolution_authorising_the_appeal_where_appellant_is_corporate
@@ -76,21 +76,25 @@ filing_fee: "Fee under the NCLAT Rules 2016 / IBBI Rules for Section 61 IBC appe
 limitation: "30 days from the date of the order of the NCLT (Section 61(2) — note: from DATE OF ORDER, not date of receipt, per the consistent NCLAT and Supreme Court authority). Extendable by the NCLAT on sufficient cause shown by a further 15 days. Beyond 45 days total, the appeal is barred — this is a HARD STOP per consistent appellate authority."
 ```
 
-## Section 61(3) — grounds for appeals against admission orders
+## Section 61(1) — appeals against admission / rejection orders (Sections 7 / 9 / 10) and general IBC orders
 
-Section 61(3) IBC specifies the grounds on which an appeal against an order of admission under Section 7 / 9 / 10 may be filed:
+Section 61(1) IBC confers the general right of appeal on any person aggrieved by an order of the Adjudicating Authority under Part II of the Code (including admission or rejection orders under Sections 7, 9, or 10, avoidance-transaction orders under Sections 43–51, and residual orders under Section 60(5)). For appeals from admission orders, the standard grounds apply (default not occurred / threshold not met / *Mobilox* pre-existing dispute / Section 10A bar / Section 11 / Section 65 / *Innoventive* compliance).
 
-- **Section 61(3)(i)** — the approved resolution plan is in contravention of the provisions of any law for the time being in force (relevant for Section 31 plan-approval appeals)
+## Section 61(3) — grounds for appeals against resolution-plan-approval orders (Section 31)
+
+Section 61(3) IBC specifies the five statutory grounds on which an appeal against an order **approving a resolution plan under Section 31** may be filed:
+
+- **Section 61(3)(i)** — the approved resolution plan is in contravention of the provisions of any law for the time being in force
 - **Section 61(3)(ii)** — there has been material irregularity in exercise of the powers by the resolution professional during the corporate insolvency resolution period
 - **Section 61(3)(iii)** — the debts owed to operational creditors of the corporate debtor have not been provided for in the resolution plan in the manner specified by the Board (CIRP Regulations on minimum recovery for operational creditors)
 - **Section 61(3)(iv)** — the insolvency resolution process costs have not been provided for repayment in priority to all other debts
 - **Section 61(3)(v)** — the resolution plan does not comply with any other criteria specified by the Board
 
-These grounds primarily apply to Section 61(4) plan-approval appeals; for Section 61 appeals from admission orders generally, the standard grounds (default not occurred / threshold not met / Mobilox dispute / Section 11 / Section 65 / Innoventive overreach) apply.
+The Section 61(3) appellate review is NARROWER than general appellate review — the NCLAT does NOT re-adjudicate the commercial wisdom of the Committee of Creditors per *K. Sashidhar v. Indian Overseas Bank* (2019) 12 SCC 150 and *CoC of Essar Steel v. Satish Kumar Gupta* (2020) 8 SCC 531. The grounds are confined to the statutory heads in Section 61(3)(i)–(v).
 
-## Section 61(4) — grounds for appeals against resolution-plan-approval orders
+## Section 61(4) — grounds for appeals against liquidation orders (Section 33)
 
-Section 61(4) — an appeal against an order approving a resolution plan under Section 31 may be filed on any of the grounds in Section 61(3) above. The Section 61(4) appellate review is NARROWER than general appellate review — the NCLAT does NOT re-adjudicate the commercial wisdom of the Committee of Creditors per *K. Sashidhar v. Indian Overseas Bank* (2019) 12 SCC 150 and *CoC of Essar Steel v. Satish Kumar Gupta* (2020) 8 SCC 531. The grounds are confined to the statutory heads.
+Under Section 61(4) IBC, an appeal against a **liquidation order passed under Section 33** (or under Section 54L(4) / Section 54N(4)) may be filed only on grounds of **material irregularity or fraud** committed in relation to such a liquidation order.
 
 ## Section 62 — further appeal to the Supreme Court
 
@@ -120,7 +124,7 @@ The Section 12 IBC timeline (180 days extendable to 330 days) is the appellate d
 | Limitation — original | 30 days from order date | 45 days from receipt of order |
 | Limitation — extension | 15 days (HARD STOP at 45) | 45 days (total 90) |
 | Disposal endeavour | 30 days, extendable to 90 days | 6 months |
-| Grounds-specificity | Section 61(3) / (4) statutory heads + Innoventive | General appeal heads |
+| Grounds-specificity | Section 61(1) (general/admission), Section 61(3) (plan approval), Section 61(4) (liquidation) + Innoventive | General appeal heads |
 | Case-number prefix | Company Appeal (AT) (Insolvency) | Company Appeal (AT) |
 
 The Drafter does NOT conflate the two routes. An IBC NCLT order is appealed under THIS skill; a Companies-Act-2013 NCLT order is appealed under `nclat-appeal-section-421-draft`.

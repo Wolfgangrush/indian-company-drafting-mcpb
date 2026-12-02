@@ -73,13 +73,13 @@ The branch chosen determines (i) who can be the Applicant, (ii) the maintainabil
 
 For Section 213(a), the Drafter pleads member-status and threshold arithmetic with particularity. For Section 213(b), the Drafter pleads the prima-facie material with documentary anchors — the application stands or falls on the quality of the material, NOT on the rhetoric.
 
-## Tribunal's power on a Section 213 finding (Section 213 second proviso + Section 214)
+## Tribunal's power on a Section 213 finding
 
-After hearing the parties and finding circumstances warranting an investigation, the Tribunal "shall pass an order directing the Central Government to investigate the affairs of the company." The Central Government may, after considering the order, appoint Inspectors under Section 216 and the Inspectors investigate under Sections 217 — 219. The Tribunal's role at this stage ends with directing the investigation; the Tribunal does not itself conduct the investigation.
+After hearing the parties and finding circumstances warranting an investigation, the Tribunal "shall pass an order directing the Central Government to investigate the affairs of the company." The Central Government appoints one or more competent persons as Inspectors under Section 213 (subject to Section 215, under which no firm, body corporate or other association shall be appointed as an inspector), and the Inspectors investigate under Sections 217 — 220. The Tribunal's role at this stage ends with directing the investigation; the Tribunal does not itself conduct the investigation.
 
-## Section 215 — security for costs
+## Section 214 — security for costs
 
-The Tribunal may require the Applicant to give security for an amount not exceeding the prescribed amount as security for payment of the costs of the investigation. The Drafter pre-empts the Section 215 issue with willingness to furnish security commensurate with the scope of the investigation sought.
+Under Section 214 of the Companies Act 2013, before appointing an inspector pursuant to an order of the Tribunal under Section 213(b), the Central Government may require the Applicant to give security not exceeding twenty-five thousand rupees (as prescribed under the 2014 Rules) for payment of the costs and expenses of the investigation. The Drafter pre-empts the Section 214 requirement with willingness to furnish the prescribed security.
 
 ## Less-invasive remedy framework
 

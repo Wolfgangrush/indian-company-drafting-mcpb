@@ -219,12 +219,10 @@ Where the Petitioner falls below the threshold, a Section 244(1) proviso waiver 
 
 ## Section 245(3) class-action thresholds
 
-Applicants under Section 245 must satisfy one of (whichever is less):
+Applicants under Section 245 must satisfy the thresholds prescribed under Section 245(3) read with Rule 84(3) and Rule 84(4) of the NCLT Rules 2016 (as amended by the NCLT (Second Amendment) Rules 2019):
 
-- Not less than **100 members** or **100 depositors**, OR
-- Such percentage of the total number of members / depositors, OR
-- Members holding such percentage of issued share capital of the company (where the company has share capital), OR
-- Depositors holding such percentage of total deposits, AS MAY BE PRESCRIBED (currently 1/10th per Rule 84 sub-rule (3) of the NCLT Rules 2016 — verify against the latest amendment).
+- **For members (company having share capital — Rule 84(3)):** not less than **5% of the total number of members** of the company or **100 members**, whichever is less; OR member(s) holding not less than **5% of the issued share capital** (in the case of an **unlisted** company) or **2% of the issued share capital** (in the case of a **listed** company)
+- **For depositors (Rule 84(4)):** not less than **5% of the total number of depositors** of the company or **100 depositors**, whichever is less; OR depositor(s) to whom the company owes **5% of total deposits** of the company (verify against latest rules before filing).
 
 ## Section 230(2) scheme-disclosure obligations
 
@@ -332,12 +330,12 @@ Any board / general-meeting record relied on (board minutes for board resolution
 
 ## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Calling `save_draft_as_docx` converts the Markdown to `.docx` using the bundled `reference.docx` — pre-customised with locked Word styles matching the filing-grade tribunal convention:
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
-- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
+- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Tribunal / Forum header line and the case-number line
 - **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`FACTS IN BRIEF`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`PETITION UNDER SECTIONS 241 AND 242 OF THE COMPANIES ACT 2013 …`)
 - **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
@@ -345,39 +343,29 @@ Any board / general-meeting record relied on (board minutes for board resolution
 
 | Markdown | Rendered as | Used for |
 |---|---|---|
-| `# Heading 1` | Bold centered (no underline) | Court header line; case-number line; cover-page anchors |
+| `# Heading 1` | Bold centered (no underline) | Tribunal header line; case-number line; cover-page anchors |
 | `## Heading 2` | Bold centered UNDERLINED with letter-spacing | Spaced section headers (`## F A C T S`, `## G R O U N D S`, `## P R A Y E R`, `## I N D E X`, `## S Y N O P S I S`, `## L I S T   O F   A N N E X U R E S`, `## V E R I F I C A T I O N`) |
 | `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
 | `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
-| `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
+| `**Bold inline**` | Bold | Company / shareholding / statutory descriptors / annexure markers / key terms inline within Facts narrative |
 
 ### Bold-number paragraph convention
 
 Facts and Grounds paragraphs use **BOLD NUMBERS**: `**1.**`, `**2.**`, `**3.**` followed by a tab + body. Renders as the gold-standard pleading layout.
 
-### Two-step pandoc command (Step 2 is NON-NEGOTIABLE)
+### Two-step conversion inside `save_draft_as_docx`
 
-```bash
-# Step 1 — pandoc → .docx with locked Word styles
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/reference.docx" \
-  --from=markdown+pipe_tables+raw_tex
+`save_draft_as_docx(markdown_text, output_path)` runs two mandatory steps automatically:
+1. Converts Markdown via `pandoc --from=markdown+pipe_tables+raw_tex` using the bundled `reference.docx`
+2. Runs `fix_docx_tables.py` to force column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82, and locks first-row bold + centered + vertically-centered cells.
 
-# Step 2 — force table column widths
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/_company_drafting_base/fix_docx_tables.py" draft-v1.docx
-```
-
-Step 2 forces column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82. Locks first-row bold + centered + vertically-centered cells. **Skipping the fix script reproduces the v0.2.0 Index-table defect (Sr.No / Annx columns stacking vertically).**
-
-Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped one or a `<case-folder>/reference.docx` override.
+Do NOT auto-generate a fresh reference.docx in the case folder. Use `save_draft_as_docx`.
 
 ### Cover-page discipline
 
 INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
 
-### Pipeline-optionality (advocate-cost discipline)
+### Full six-agent pipeline (mandatory)
 
-The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **NOT** mandatory. Only the first three stages are required to produce a filing-grade draft. Stages 4–6 are OPTIONAL QC layers the advocate explicitly invokes. Default exit point is here, after Drafter (~280K tokens). Full pipeline ~600K tokens — disproportionate for routine pleadings.
-
-When `draft-v1.docx` is written, the Drafter's job is complete. The advocate decides whether to invoke the QC stages.
+The full 6-agent pipeline (**Reader → Format → Drafter → Verifier → Refiner → Overseer**) is mandatory. After `draft-v1.md` and `draft-v1.docx` are saved, proceed to **Verifier** (`verification-report.md`), then **Refiner** (`draft-v2.md` + `draft-v2.docx`), then **Overseer** (`opposing-notes.md` + `final-draft.md` + `final-draft.docx`). Do NOT skip the Verifier or the Overseer.

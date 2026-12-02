@@ -102,7 +102,7 @@ Where the Tribunal so directs, the words *"and reduced"* may be added to the nam
 
 ## Cross-reference to Section 230 (scheme involving capital reduction)
 
-Where the reduction is part of a Section 230 compromise / arrangement scheme, separate Section 66 filing is NOT required — the Section 230(2)(c) single-window sanction subsumes the Section 66 compliance, provided the Section 66 creditor-protection particulars are pleaded within the Section 230 application body. The advocate is to choose the appropriate route at the design stage and not file in parallel.
+Where the reduction is part of a Section 230 compromise / arrangement scheme, separate Section 66 filing is NOT required — under Section 230(2)(b) read with the Explanation to Section 230(12), the provisions of Section 66 do not apply to a reduction of share capital effected in pursuance of an order of the Tribunal under Section 230, provided the reduction and creditor-protection particulars are disclosed within the Section 230 application body. The advocate is to choose the appropriate route at the design stage and not file in parallel.
 
 ## Cross-reference to Section 68 (buy-back of securities)
 

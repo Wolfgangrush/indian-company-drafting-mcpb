@@ -95,7 +95,7 @@ Cross-border mergers (Indian company merging with foreign company / foreign comp
 
 ## Schemes involving capital reduction within Section 230
 
-Where the Scheme includes a reduction of share capital, Section 230(2)(c) requires the Section 66 compliance to be subsumed into the Section 230 Scheme (single-window sanction). The Drafter pleads the Section 66 creditor-protection particulars within the Section 230 application — separate Section 66 filing is not required where the reduction is part of an approved Section 230 Scheme.
+Where the Scheme includes a reduction of share capital, Section 230(2)(b) requires the reduction of share capital to be disclosed in the affidavit accompanying the Section 230 application, and per the Explanation to Section 230(12), the provisions of Section 66 do not apply separately to a reduction of share capital effected in pursuance of an order of the Tribunal under Section 230 (single-window sanction). The Drafter pleads the reduction and creditor-protection particulars within the Section 230 application — separate Section 66 filing is not required where the reduction is part of an approved Section 230 Scheme.
 
 ## Schemes involving SEBI-listed companies
 

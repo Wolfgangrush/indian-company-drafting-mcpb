@@ -38,7 +38,7 @@ All party names, CIN, addresses, monetary figures, and ancillary dates are ficti
 - **Case type:** `nclt-section-241-242-petition`.
 - **Statutory anchor:** Sections 241–244 + 246 + 401 of the Companies Act 2013.
 - **Procedure:** NCLT Rules 2016 (Rule 81 — Form NCLT-1).
-- **Limitation:** Acts of oppression are continuing wrongs; no fixed limitation. Petition filed within reasonable time of latest act.
+- **Limitation:** Section 433 of the Companies Act 2013 applies the Limitation Act 1963 to NCLT proceedings; governed by the 3-year residual limitation under Article 137 of the Schedule to the Limitation Act 1963 from accrual of the right to apply, with continuing acts of oppression keeping the cause of action alive. Petition filed within 3 years of the latest oppressive act.
 
 ## How to use this fixture
 

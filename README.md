@@ -2,7 +2,7 @@
 
 <img src="docs/banner.png" width="820"/>
 
-**A local-first drafting connector for India's company-law forums — NCLT, NCLAT, and the High Court Company Bench.**
+**A local-execution drafting connector for India's company-law tribunals — NCLT and NCLAT.**
 
 Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
@@ -12,7 +12,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Pipeline: 6-agent](https://img.shields.io/badge/pipeline-6--agent-blue)
-![Forums: NCLT · NCLAT · HC Company Bench](https://img.shields.io/badge/forums-NCLT%20%C2%B7%20NCLAT%20%C2%B7%20HC%20Company%20Bench-informational)
+![Forums: NCLT · NCLAT](https://img.shields.io/badge/forums-NCLT%20%C2%B7%20NCLAT-informational)
 ![Type: MCPB connector](https://img.shields.io/badge/type-MCPB%20connector-blueviolet)
 
 </div>
@@ -20,13 +20,13 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 # wolfgang_rush — Indian Company Law Drafting
 
-**MCPB Desktop Extension** for Indian advocates using Claude Desktop App. Local-execution. Zero data collection.
+**MCPB Desktop Extension** for Indian advocates using Claude Desktop App. Local MCP server execution. Zero publisher data collection.
 
 > *Also available as a Claude Code Plugin:* *[github.com/Wolfgangrush/indian-company-drafting](https://github.com/Wolfgangrush/indian-company-drafting)*
 
 ## What this connector does
 
-NCLT (Sections 241-242 oppression, 230-232 schemes, 66 reduction, 252 revival, 213/214 investigation, 245 class action) + NCLAT (421 + IBC 61) + IBC Section 7/9/10 applications.
+NCLT (Sections 241-242 oppression, 230-232 schemes, 66 reduction, 252 revival, 213/214 investigation, 245 class action) + NCLAT (421 + IBC 61) + IBC Section 9/10 applications.
 
 ## Case types
 
@@ -53,7 +53,7 @@ Claude Desktop App ≥ 0.10.0 · Python ≥ 3.10 · `pandoc` for .docx · `pdfto
 
 ## Privacy
 
-Zero data collection. Three-layer privacy firewall. Canonical policy: **<https://wolfgangrush.github.io/privacy/>**
+The Publisher (`wolfgang_rush`) operates no server and collects no telemetry or user data. **However, the case documents you load are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures.** There is no automatic pseudonymisation or privacy firewall in this connector. Canonical policy: **<https://wolfgangrush.github.io/privacy/>**
 
 
 ## Architecture · how the six agents work
@@ -62,8 +62,8 @@ This connector runs a strict six-agent pipeline locally on your machine:
 
 | Agent | What it does | Output |
 |---|---|---|
-| **Reader** | Reads every input document. Extracts facts with per-document audit log. **Applies the pseudonymisation firewall** (see below). Halts if a required statute PDF is missing. | `case-facts.md` |
-| **Format** | Loads the case-type-specific skill + bench/state/forum-config + pleading base. Maps Reader's facts into the format placeholders. | `format-shell.md` |
+| **Reader** | Reads every input document. Extracts facts with per-document audit log. Any `[Placeholder]` labels in `case-facts.md` are a drafting aid only, NOT a privacy control. | `case-facts.md` |
+| **Format** | Loads the case-type-specific skill + bench/forum parameters + pleading base. Maps Reader's facts into the format placeholders. | `format-shell.md` |
 | **Drafter** | Writes the first complete draft — Cause Title, Statutory Opening, Synopsis, Statement of Facts, Grounds, Prayer, Verification, Counsel Block, Index, Annexure List. | `draft-v1.md` + `draft-v1.docx` |
 | **Verifier** | Anti-hallucination firewall. Compares draft-v1 against case-facts.md fact-by-fact. Flags hallucinated dates, fabricated citations, unsupported assertions, orphan annexure markers, missing factual basis. | `verification-report.md` |
 | **Refiner** | Applies every Verifier flag. Polishes language to formal Indian pleading register. Enforces Registry formatting. Strips AI-style markers. | `draft-v2.md` + `draft-v2.docx` |
@@ -73,32 +73,23 @@ The pipeline is **forced by the connector itself** — the `get_agent_instructio
 
 → **Full pipeline architecture: [wolfgangrush.github.io/mcpb/agents/](https://wolfgangrush.github.io/mcpb/agents/)**
 
-## 🔒 Pseudonymisation gateway — what gets substituted
+## Privacy notice — what the AI model sees
 
-The Reader agent applies a privacy firewall **before any downstream agent sees the facts**. The following are substituted with structural placeholders:
+This connector does **not** pseudonymise documents automatically, does **not** run a three-layer firewall, and does **not** perform local-only placeholder re-substitution:
 
-- **Party identifiers** — Petitioner / Respondent / Plaintiff / Defendant / Accused / Complainant / Witness names → `[Petitioner-A]`, `[Respondent-B]`, `[Witness-A]`
-- **Addresses** — Full residential / business addresses → `[Address-Placeholder]`
-- **Government identifiers** — PAN, Aadhaar, TAN, DIN, GSTIN → `[PAN-Placeholder]`, `[Aadhaar-Placeholder]`, etc.
-- **Case numbers** — FIR / CR / Crime / SLP / Diary / CC / SC / RCS / lower-court case numbers → `[Crime-No-Placeholder]`, `[SLP-No-Placeholder]`, `[Lower-Court-Case-No-Placeholder]`
-- **Financial figures** — Amounts in dispute, compensation, tax assessed → `[Amount-Placeholder]`
-- **Statutory notice references** — Section 106 TPA notice dates, statutory demand-notice dates → `[Notice-Date-Placeholder]`
-
-The Drafter, Verifier, Refiner, and Overseer agents process **placeholders only**. At the final `save_draft_as_docx` step, the placeholders are re-substituted with the real values **on your local machine**. The LLM never sees the re-substituted output.
-
-This is the connector's contribution to your **Section 8(5) DPDP Act 2023** safeguard.
-
-→ **Full pseudonymisation mechanism: [wolfgangrush.github.io/mcpb/agents/#pseudonymisation-gateway-what-gets-substituted](https://wolfgangrush.github.io/mcpb/agents/#pseudonymisation-gateway--what-gets-substituted)**
+- **Case documents you load are sent to the AI model you use (Claude or Gemini)**, and the model sees the real names, addresses, identifying numbers, and financial figures contained in those files.
+- **Any `[Placeholder]` labels in `case-facts.md`** (such as `[Party-A]`, `[Address-Placeholder]`, `[PAN-Placeholder]`, `[Amount-Placeholder]`) are a **drafting aid only, NOT a privacy control**.
+- **If confidentiality requires masking client identifiers**, remove or mask them **before** loading documents into the connector. As an optional manual step, you can use the separate [`pseudonymisation-gateway`](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand before passing files to this connector.
 
 ## ⚖️ DPDP Act 2023 — what this means for you
 
-**Publisher position.** wolfgang_rush, in its capacity as software publisher, is **neither a Data Fiduciary nor a Data Processor** under the DPDP Act 2023 in respect of this connector. The connector runs entirely on your machine. There is no wolfgang_rush server, no telemetry, no API endpoint that the publisher controls. Section 2(i) requires "determining purpose and means of processing" — wolfgang_rush determines neither.
+**Publisher position.** wolfgang_rush, in its capacity as software publisher, is **neither a Data Fiduciary nor a Data Processor** under the DPDP Act 2023 in respect of this connector. The connector server runs on your machine, and there is no wolfgang_rush server, telemetry, or API endpoint that the publisher controls. Section 2(i) requires "determining purpose and means of processing" — wolfgang_rush determines neither.
 
 **User position.** You — the advocate using this connector — are the **Data Fiduciary** for your own client's personal data. This was true before installing the connector and remains true after. Your obligations under Sections 4, 5, 6, 8, 9, 11, 13 of the DPDP Act 2023 continue independent of this connector.
 
-**What the connector helps with.** The pseudonymisation gateway is an architectural safeguard within the meaning of Section 8(5) (reasonable security safeguards). Local-only processing supports your minimisation posture (Section 8). The Reader's per-document audit log supports Section 8(8) (data accuracy). The Section 17(2)(a) exemption ("personal data processed for the purposes of any legal proceeding") substantially covers most everyday advocate processing.
+**What the connector helps with.** The Reader's per-document audit log supports Section 8(8) (data accuracy). The Section 17(2)(a) exemption ("personal data processed for the purposes of any legal proceeding") substantially covers most everyday advocate processing. If you wish to avoid sending client PII to the AI model, manually mask or remove client identifiers before loading documents (for example, using the separate `pseudonymisation-gateway` repository by hand).
 
-**What the connector does not do.** It does not, by itself, satisfy any DPDP notice / consent / grievance-redressal obligation. Those remain yours to operationalise. It does not cover Anthropic's position as the LLM operator — that is governed by Anthropic's own terms.
+**What the connector does not do.** It does not pseudonymise or redact personal data before sending context to the AI model, and it does not, by itself, satisfy any DPDP notice / consent / grievance-redressal obligation. Those remain yours to operationalise. It does not cover the LLM operator's (Anthropic's or Google's) data handling — that is governed by your AI provider's own terms.
 
 → **Full DPDP applicability analysis: [wolfgangrush.github.io/mcpb/dpdp/](https://wolfgangrush.github.io/mcpb/dpdp/)**
 
@@ -106,25 +97,22 @@ This is the connector's contribution to your **Section 8(5) DPDP Act 2023** safe
 
 [हिन्दी](https://wolfgangrush.github.io/mcpb/hi/) · [मराठी](https://wolfgangrush.github.io/mcpb/mr/) · [தமிழ்](https://wolfgangrush.github.io/mcpb/ta/) · [తెలుగు](https://wolfgangrush.github.io/mcpb/te/) · [বাংলা](https://wolfgangrush.github.io/mcpb/bn/) · [ગુજરાતી](https://wolfgangrush.github.io/mcpb/gu/) · [ಕನ್ನಡ](https://wolfgangrush.github.io/mcpb/kn/) · [ਪੰਜਾਬੀ](https://wolfgangrush.github.io/mcpb/pa/) · [മലയാളം](https://wolfgangrush.github.io/mcpb/ml/) · [اردو](https://wolfgangrush.github.io/mcpb/ur/)
 
-## ⚠️ AI verification disclaimer · 🔒 Pseudonymisation procedure
+## ⚠️ AI verification disclaimer · Confidentiality note
 
 > **⚠️ AI can make mistakes — please verify the information before filing.**
 > Every draft produced by this connector is a STARTING POINT. The Verifier
 > agent runs an anti-hallucination firewall and the Overseer agent runs an
 > opposing-counsel review, but neither replaces an advocate's independent
 > verification of statutory references, citation accuracy, factual fidelity,
-> and Registry-formatting compliance with the user's High Court / forum.
+> and Registry-formatting compliance with the user's NCLT / NCLAT bench.
 > The advocate filing the pleading remains responsible for the contents.
 >
-> **🔒 Protected by pseudonymisation procedure.** The Reader agent applies a
-> domain-specific privacy firewall as the first step of the pipeline — party
-> names, addresses, identifying numbers (FIR / CR / Crime / Suit / Diary /
-> SLP / lower-court case numbers), PAN / Aadhaar references, financial
-> figures, witness names, and statutory-notice references are substituted
-> with structural placeholders BEFORE any downstream agent sees the facts.
-> The Drafter, Verifier, Refiner, and Overseer agents process placeholders
-> only. Real values are re-substituted at the final docx render step on the
-> user's local machine. No real identifying data leaves the case folder.
+> **Confidentiality note.** The case documents you load are sent to the AI
+> model you use (Claude or Gemini), and the model sees real names, numbers,
+> and figures. Any `[Placeholder]` labels in `case-facts.md` are a drafting
+> aid, NOT a privacy control. Remove or mask client identifiers before loading
+> documents if confidentiality requires it (optionally using the separate
+> `pseudonymisation-gateway` repository by hand).
 
 ## Examples
 
